@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIAP - Sistem Informasi Aspirasi dan Pengaduan BPS Kota Tidore Kepulauan</title>
+  <meta name="description" content="Layanan aspirasi, pengaduan, dan saran resmi BPS Kota Tidore Kepulauan.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <style>
+    :root {
+      --navy: #08264a;
+      --navy-dark: #051933;
+      --blue: #0a6ebd;
+      --blue-soft: #e8f2fc;
+      --green: #2f8a2a;
+      --green-soft: #e8f5e9;
+      --orange: #f28c13;
+      --orange-soft: #fff4e5;
+      --red: #b42318;
+      --red-soft: #fef3f2;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --text: #13233a;
+      --muted: #52657d;
+      --line: #dbe4ee;
+      --radius: 14px;
+      --shadow-sm: 0 2px 6px rgba(8, 38, 74, 0.05);
+      --shadow-md: 0 10px 28px rgba(8, 38, 74, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--navy);
+      color: #fff;
+      padding: 12px max(16px, calc((100% - 1152px) / 2));
+      display: flex;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 4px solid transparent;
+      border-image: linear-gradient(90deg, var(--blue) 33.3%, var(--green) 33.3% 66.6%, var(--orange) 66.6%) 1;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    header img {
+      height: 42px;
+      width: auto;
+      flex-shrink: 0;
+    }
+
+    h1 {
+      font-size: clamp(0.95rem, 3vw, 1.15rem);
+      font-weight: 800;
+      margin: 0;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    h1 small {
+      font-weight: 500;
+      font-size: 0.76em;
+      color: #cfe0f5;
+      display: block;
+    }
+
+    h2 {
+      font-size: clamp(1.2rem, 3.2vw, 1.45rem);
+      font-weight: 700;
+      margin: 0 0 14px;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+    }
+
+    h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    main {
+      max-width: 1152px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    /* Demo banner */
+    .demo-banner {
+      background: var(--orange-soft);
+      border: 1px solid #f5cb90;
+      color: #7c4200;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--navy) 0%, #0d3a6e 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: clamp(28px, 5vw, 52px);
+      margin-bottom: 24px;
+      border-left: 6px solid var(--orange);
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      right: -80px;
+      top: -80px;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 70%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero h2 {
+      color: #fff;
+      font-size: clamp(1.75rem, 5vw, 2.85rem);
+      font-weight: 800;
+      line-height: 1.15;
+      max-width: 18ch;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      max-width: 58ch;
+      color: #e2edf8;
+      font-size: clamp(0.95rem, 1.9vw, 1.05rem);
+      margin: 0 0 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hero button {
+      font-size: 0.96rem;
+      padding: 13px 24px;
+      margin: 0;
+      border-radius: 10px;
+    }
+
+    .hero .utama {
+      background: var(--orange);
+      color: #1d1300;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(242, 140, 19, 0.35);
+    }
+    .hero .utama:hover { background: #ffa024; }
+
+    .hero .alt {
+      background: #fff;
+      color: var(--navy);
+      font-weight: 700;
+    }
+    .hero .alt:hover { background: #eef4fa; }
+
+    /* Sections & Grid */
+    section, .box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: clamp(18px, 3vw, 28px);
+      margin-bottom: 22px;
+      min-width: 0;
+      scroll-margin-top: 88px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .grid {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+      align-items: start;
+    }
+
+    /* Alur */
+    .alur {
+      list-style: none;
+      padding: 0;
+      margin: 6px 0 0;
+      display: grid;
+      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+      counter-reset: n;
+    }
+
+    .alur li {
+      counter-increment: n;
+      border: 1px solid var(--line);
+      border-top: 5px solid var(--blue);
+      background: #f8fbfe;
+      border-radius: 12px;
+      padding: 18px 16px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .alur li:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .alur li:nth-child(2) { border-top-color: var(--green); }
+    .alur li:nth-child(3) { border-top-color: var(--orange); }
+    .alur li:nth-child(4) { border-top-color: var(--navy); }
+
+    .alur li::before {
+      content: "0" counter(n);
+      display: inline-block;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--blue);
+      background: var(--blue-soft);
+      padding: 2px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    .alur li:nth-child(2)::before { background: var(--green-soft); color: var(--green); }
+    .alur li:nth-child(3)::before { background: var(--orange-soft); color: #9c5300; }
+    .alur li:nth-child(4)::before { background: #e2e8f0; color: var(--navy); }
+
+    /* Stepper Status di Lacak Tiket */
+    .stepper {
+      display: flex;
+      gap: 8px;
+      margin: 14px 0;
+      flex-wrap: wrap;
+    }
+    .step {
+      flex: 1;
+      min-width: 90px;
+      text-align: center;
+      padding: 8px 6px;
+      border-radius: 8px;
+      background: #edf2f7;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid var(--line);
+    }
+    .step.active {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+    .step.done {
+      background: var(--green-soft);
+      color: var(--green);
+      border-color: #b7e1b5;
+    }
+    .step.rejected {
+      background: var(--red-soft);
+      color: var(--red);
+      border-color: #f4b6b1;
+    }
+
+    /* Form Controls */
+    label.field-label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .char-counter {
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-align: right;
+      margin-top: -10px;
+      margin-bottom: 12px;
+    }
+
+    .anon-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #f4f8fc;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--navy);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      margin: 0 0 14px;
+      border: 1px solid #c3d0df;
+      border-radius: 10px;
+      font-size: 15px;
+      color: var(--text);
+      background: #fff;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(10, 110, 189, 0.14);
+      outline: none;
+    }
+
+    input[type=checkbox] {
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      accent-color: var(--blue);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    input[type=file] {
+      padding: 10px;
+      background: #f8fbfe;
+      border: 1px dashed #9ab3cc;
+      cursor: pointer;
+    }
+
+    .track-row {
+      display: flex;
+      gap: 10px;
+      align-items: stretch;
+    }
+    .track-row input { margin-bottom: 0; flex: 1; }
+    .track-row button { margin: 0; white-space: nowrap; padding: 0 24px; }
+
+    /* Buttons */
+    button {
+      background: var(--blue);
+      color: #fff;
+      border: 0;
+      border-radius: 10px;
+      padding: 11px 18px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.94rem;
+      margin-bottom: 4px;
+      transition: background 0.18s ease, transform 0.15s ease;
+    }
+    button:hover:not(:disabled) { background: #085ba0; transform: translateY(-1px); }
+    button:active:not(:disabled) { transform: translateY(0); }
+    button.alt { background: #e6eef7; color: var(--navy); }
+    button.alt:hover:not(:disabled) { background: #d5e3f2; }
+    button.del { background: var(--red); color: #fff; }
+    button.del:hover:not(:disabled) { background: #911c12; }
+    button.sm { padding: 6px 12px; font-size: 0.82rem; margin: 0; }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    #bKirim {
+      width: 100%;
+      background: var(--green);
+      font-size: 1rem;
+      padding: 14px;
+      margin-top: 4px;
+      box-shadow: 0 4px 12px rgba(47, 138, 42, 0.25);
+    }
+    #bKirim:hover:not(:disabled) { background: #257021; }
+
+    /* Items & Tags */
+    .item {
+      border-top: 1px solid var(--line);
+      padding: 14px 0;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .item:first-child { border-top: none; padding-top: 4px; }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-right: 6px;
+      margin-bottom: 4px;
+    }
+    .tag.s-baru { background: var(--blue-soft); color: var(--blue); }
+    .tag.s-diproses { background: var(--orange-soft); color: #9c5300; }
+    .tag.s-selesai { background: var(--green-soft); color: var(--green); }
+    .tag.s-ditolak { background: var(--red-soft); color: var(--red); }
+    .tag.hot { background: #fde4cc; color: #8a3b00; }
+
+    .ticket-ok {
+      background: var(--green-soft);
+      border: 1px solid #b7e1b5;
+      color: #144d11;
+      padding: 14px 16px;
+      border-radius: 10px;
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Admin Stats & Charts */
+    .stats {
+      display: grid;
+      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      padding: 0;
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+    }
+    .stats div {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--blue);
+      border-radius: 10px;
+      padding: 16px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      box-shadow: var(--shadow-sm);
+    }
+    .stats div:nth-child(3) { border-top-color: var(--orange); }
+    .stats div:nth-child(4) { border-top-color: var(--green); }
+    .stats div:nth-child(5) { border-top-color: var(--red); }
+    .stats b {
+      display: block;
+      font-size: 2rem;
+      line-height: 1.1;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .bar-wrap { margin-bottom: 12px; font-size: 0.88rem; }
+    .bar-label { display: flex; justify-content: space-between; margin-bottom: 4px; font-weight: 600; }
+    .bar-track { background: #eaf0f6; border-radius: 999px; height: 10px; overflow: hidden; }
+    .bar { height: 100%; background: linear-gradient(90deg, var(--blue), var(--green)); border-radius: 999px; transition: width 0.4s ease; }
+
+    .admin-toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+    .admin-toolbar input { flex: 2; min-width: 200px; margin: 0; }
+    .admin-toolbar select { flex: 1; min-width: 150px; margin: 0; }
+    .admin-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+
+    /* FAQ */
+    details { border-top: 1px solid var(--line); padding: 13px 0; }
+    details:first-of-type { border-top: none; }
+    summary { cursor: pointer; font-weight: 600; color: var(--navy); list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    summary::after { content: '+'; font-size: 1.2rem; font-weight: 700; color: var(--blue); }
+    details[open] summary::after { content: '−'; }
+    details p { margin: 8px 0 2px; color: var(--muted); font-size: 0.94rem; }
+
+    /* Login Card */
+    #masuk { max-width: 440px; margin: 32px auto; box-shadow: var(--shadow-md); }
+    #masuk button { width: 100%; padding: 13px; }
+
+    footer {
+      background: var(--navy);
+      color: #dbe8f8;
+      text-align: center;
+      padding: 28px 16px;
+      font-size: 0.9rem;
+      border-top: 4px solid var(--orange);
+    }
+
+    .hide { display: none !important; }
+
+    dialog {
+      width: min(660px, 94vw);
+      max-height: 90vh;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(5, 25, 51, 0.35);
+      color: var(--text);
+    }
+    dialog::backdrop { background: rgba(5, 25, 51, 0.55); backdrop-filter: blur(3px); }
+    dialog img { max-width: 100%; border-radius: 10px; border: 1px solid var(--line); margin-top: 10px; }
+
+    @media (max-width: 600px) {
+      main { padding: 12px 12px 32px; }
+      header img { height: 34px; }
+      header button { width: auto; padding: 8px 12px; font-size: 0.85rem; }
+      .track-row { flex-direction: column; }
+      .track-row button, .hero button { width: 100%; padding: 12px; }
+      .admin-actions button { width: auto; flex: 1; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand" onclick="tampil('publik'); window.scrollTo({top:0,behavior:'smooth'})">
+    <img src="https://lh3.googleusercontent.com/d/1ttrKPYl9-bPAPGfKvN6gCdPMbLahUOt4" onerror="this.src='https://placehold.co/48x48/0a6ebd/ffffff?text=BPS'" alt="Logo BPS">
+    <h1>SIAP<small>Sistem Informasi Aspirasi dan Pengaduan BPS Kota Tidore Kepulauan</small></h1>
+  </div>
+  <button class="alt" id="nav">Masuk admin</button>
+</header>
+
+<main>
+  <!-- Banner info jika API Google Apps Script belum dihubungkan -->
+  <div id="demoBanner" class="demo-banner hide">
+    <span><b>Mode Demo / Pratinjau:</b> URL Google Apps Script belum dipasang di <code>GAS_API_URL</code>. Data hanya tersimpan sementara di memori browser.</span>
+    <span style="font-weight:700">Password demo admin: <code>admin8272!</code></span>
+  </div>
+
+  <div id="publik">
+    <div class="hero">
+      <div class="hero-badge">Layanan Pengaduan Resmi &bull; BPS Kota Tidore Kepulauan</div>
+      <h2>SIAP Melayani, SIAP Mendengarkan</h2>
+      <p>Sampaikan keluhan, saran, atau dugaan pelanggaran terkait layanan BPS Kota Tidore Kepulauan. Anda dapat melapor secara terbuka maupun anonim.</p>
+      <div class="hero-actions">
+        <button class="utama" data-ke="kirim">Buat laporan</button>
+        <button class="alt" data-ke="lacakBox">Lacak laporan</button>
+      </div>
+    </div>
+
+    <section>
+      <h2>Alur pelaporan</h2>
+      <ol class="alur">
+        <li><h3>Tulis laporan</h3>Pilih kategori, ceritakan kejadiannya, dan lampirkan foto bukti bila ada.</li>
+        <li><h3>Simpan ID tiket</h3>ID unik muncul setelah laporan terkirim. Salin atau tangkap layarnya.</li>
+        <li><h3>Diverifikasi &amp; diproses</h3>Admin memeriksa laporan lalu menindaklanjutinya sesuai prioritas.</li>
+        <li><h3>Terima tanggapan</h3>Pantau progres lewat ID tiket, atau melalui email jika Anda mengisinya.</li>
+      </ol>
+    </section>
+
+    <section id="lacakBox">
+      <h2>Lacak laporan</h2>
+      <div class="track-row">
+        <input id="tiket" placeholder="Masukkan ID tiket, contoh BPS-1A2B3C4D5E" aria-label="ID Tiket">
+        <button id="bLacak">Lacak</button>
+      </div>
+      <div id="hasil"></div>
+    </section>
+
+    <div class="grid">
+      <section id="kirim">
+        <h2>Kirim pengaduan</h2>
+        <form id="form">
+          <label class="anon-box">
+            <input type="checkbox" id="anonim">
+            <span>Kirim anonim (identitas tidak disimpan)</span>
+          </label>
+          <div id="identitas">
+            <label class="field-label" for="nama">Nama lengkap *</label>
+            <input id="nama" placeholder="Nama lengkap" maxlength="100">
+            <label class="field-label" for="hp">Nomor HP/WhatsApp *</label>
+            <input id="hp" placeholder="Contoh: 081234567890" maxlength="16">
+            <label class="field-label" for="email">Email (opsional, untuk notifikasi status)</label>
+            <input id="email" type="email" placeholder="nama@email.com">
+          </div>
+          <label class="field-label" for="kategori">Kategori pengaduan *</label>
+          <select id="kategori" required><option value="">Pilih kategori</option></select>
+          <label class="field-label" for="isi">Uraian pengaduan *</label>
+          <textarea id="isi" rows="5" minlength="10" maxlength="3000" required placeholder="Ceritakan kejadian, waktu, dan tempatnya secara jelas"></textarea>
+          <div class="char-counter"><span id="charCount">0</span> / 3000 karakter</div>
+          <label class="field-label" for="foto">Foto bukti (opsional, JPG/PNG/WEBP, maks. 3 MB)</label>
+          <input type="file" id="foto" accept="image/jpeg,image/png,image/webp">
+          <button id="bKirim" type="submit">Kirim pengaduan</button>
+        </form>
+      </section>
+
+      <section>
+        <h2>Tindak lanjut terbaru</h2>
+        <div id="daftarPublik">Memuat data…</div>
+      </section>
+    </div>
+
+    <div class="grid">
+      <section>
+        <h2>Arti status</h2>
+        <p><span class="tag s-baru">Baru</span> Laporan sudah masuk dan menunggu verifikasi.</p>
+        <p><span class="tag s-diproses">Diproses</span> Laporan sedang ditindaklanjuti oleh tim terkait.</p>
+        <p><span class="tag s-selesai">Selesai</span> Tindak lanjut sudah dilakukan.</p>
+        <p><span class="tag s-ditolak">Ditolak</span> Tidak dapat ditindaklanjuti. Lihat alasan pada tanggapan.</p>
+      </section>
+
+      <section>
+        <h2>Tanya jawab</h2>
+        <details><summary>Apa saja yang bisa dilaporkan?</summary><p>Layanan data dan publikasi, petugas sensus atau survei, website, sarana prasarana, dugaan gratifikasi, serta saran dan masukan.</p></details>
+        <details><summary>Bagaimana kalau melapor anonim?</summary><p>Nama, nomor HP, dan email tidak disimpan. Pantau laporan hanya lewat ID tiket, dan hindari menulis identitas pribadi di dalam isi laporan atau foto.</p></details>
+        <details><summary>Bagaimana menulis laporan yang jelas?</summary><p>Sebutkan apa yang terjadi, kapan, di mana, siapa yang terlibat (jika relevan), dan harapan Anda.</p></details>
+        <details><summary>ID tiket saya hilang, bagaimana?</summary><p>Periksa email tanda terima jika Anda mengisinya. Jika tidak ada, hubungi kantor BPS Kota Tidore Kepulauan.</p></details>
+      </section>
+    </div>
+  </div>
+
+  <div id="masuk" class="box hide">
+    <h2>Masuk admin</h2>
+    <form id="fLogin">
+      <label class="field-label" for="pass">Password Admin</label>
+      <input id="pass" type="password" required placeholder="Masukkan password">
+      <button type="submit">Masuk</button>
+    </form>
+  </div>
+
+  <div id="admin" class="hide">
+    <section class="stats" id="stat"></section>
+    <div class="grid">
+      <section><h2>Statistik per kategori</h2><div id="gKat"></div></section>
+      <section><h2>Statistik per bulan</h2><div id="gBln"></div></section>
+    </div>
+    <section>
+      <h2>Data pengaduan</h2>
+      <div class="admin-toolbar">
+        <input id="cari" placeholder="Cari ID, nama, kategori, atau isi laporan...">
+        <select id="fStatus">
+          <option value="">Semua status</option>
+          <option>Baru</option>
+          <option>Diproses</option>
+          <option>Selesai</option>
+          <option>Ditolak</option>
+        </select>
+      </div>
+      <div class="admin-actions">
+        <button class="alt" id="bRefresh">Muat ulang</button>
+        <button id="bCsv">Ekspor CSV (Excel)</button>
+        <button class="alt" id="bPass">Ganti password</button>
+      </div>
+      <div id="daftar"></div>
+      <button class="alt hide" id="bMore">Tampilkan lebih banyak</button>
+    </section>
+  </div>
+</main>
+
+<footer>
+  Semua Hak Dilindungi &copy; 2027, BPS Kota Tidore Kepulauan
+</footer>
+
+<dialog id="dlg"></dialog>
+
+<script>
+/**
+ * =========================================================================
+ * KONFIGURASI BACKEND GOOGLE APPS SCRIPT
+ * Tempel URL Web App Google Apps Script (.../exec) di bawah ini.
+ * Jika dibiarkan kosong, aplikasi otomatis berjalan dalam Mode Demo lokal.
+ * =========================================================================
+ */
+const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbwT1rMXf28UQn3C060s0lD6wx5NG_hh8VACf9z6GKPvend_nhWSUiTSj24eBjyFWhiYMw/exec'; // Contoh: 'https://script.google.com/macros/s/AKfycbx.../exec'
+
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const badgeCls = s => 'tag ' + ({ Baru: 's-baru', Diproses: 's-diproses', Selesai: 's-selesai', Ditolak: 's-ditolak' }[s] || '');
+
+let token = '', data = [], batas = 20;
+
+const Toast = Swal.mixin({
+  toast: true,
+  position: 'bottom-end',
+  showConfirmButton: false,
+  timer: 4000,
+  timerProgressBar: true
+});
+
+function pesan(t, icon = 'info') {
+  Toast.fire({ icon, title: t });
+}
+
+function salinTeks(teks) {
+  const ta = document.createElement('textarea');
+  ta.value = teks;
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand('copy');
+    pesan('ID tiket disalin: ' + teks, 'success');
+  } catch (e) {
+    pesan('Gagal menyalin teks.', 'error');
+  }
+  document.body.removeChild(ta);
+}
+
+// =========================================================================
+// MOCK DATA (Hanya aktif jika GAS_API_URL kosong / mode pratinjau)
+// =========================================================================
+const DEMO_KATEGORI = [
+  'Pelayanan Statistik Terpadu', 'Permintaan Data/Publikasi', 'Petugas Sensus/Survei',
+  'Website/Layanan Online', 'Sarana Prasarana', 'Dugaan Pelanggaran/Gratifikasi',
+  'Saran dan Masukan', 'Lainnya'
+];
+let demoPass = 'admin8272!';
+let demoRows = [
+  {
+    id: 'BPS-DEMO001', tanggal: '28/12/2026 09:30 WIT', bulan: '2026-12',
+    nama: 'Anonim', hp: '', email: '', kategori: 'Pelayanan Statistik Terpadu',
+    isi: 'Pelayanan di ruang PST sudah ramah, mohon ditambah kursi tunggu.', status: 'Selesai',
+    prioritas: 'Normal', foto: false, tanggapan: 'Terima kasih atas masukannya. Penambahan kursi tunggu sudah dilakukan.',
+    publik: true, riwayat: '28/12/2026 09:30 WIT - Laporan masuk\n29/12/2026 11:00 WIT - Status: Selesai', telat: false
+  },
+  {
+    id: 'BPS-DEMO002', tanggal: '29/12/2026 14:15 WIT', bulan: '2026-12',
+    nama: 'Budi Santoso', hp: '081234567890', email: 'budi@contoh.id', kategori: 'Website/Layanan Online',
+    isi: 'Tautan unduh publikasi Kecamatan Tidore dalam Angka 2026 sempat lambat diakses.', status: 'Diproses',
+    prioritas: 'Normal', foto: false, tanggapan: 'Tim IT sedang memeriksa kapasitas server unduhan.',
+    publik: true, riwayat: '29/12/2026 14:15 WIT - Laporan masuk', telat: false
+  }
+];
+
+async function mockCall(fn, args) {
+  await new Promise(r => setTimeout(r, 250));
+  if (fn === 'getKategori') return DEMO_KATEGORI;
+  if (fn === 'getPublik') return demoRows.filter(r => r.publik).map(r => ({ tanggal: r.tanggal, kategori: r.kategori, status: r.status, tanggapan: r.tanggapan }));
+  if (fn === 'lacak') return demoRows.find(r => r.id.toUpperCase() === String(args[0] || '').trim().toUpperCase()) || null;
+  if (fn === 'kirimPengaduan') {
+    const d = args[0] || {};
+    const id = 'BPS-' + Math.random().toString(36).slice(2, 12).toUpperCase();
+    demoRows.unshift({
+      id, tanggal: 'Baru saja', bulan: '2026-12',
+      nama: d.anonim ? 'Anonim' : d.nama, hp: d.anonim ? '' : d.hp, email: d.anonim ? '' : (d.email || ''),
+      kategori: d.kategori, isi: d.isi, status: 'Baru',
+      prioritas: d.kategori === 'Dugaan Pelanggaran/Gratifikasi' ? 'Tinggi' : 'Normal',
+      foto: !!d.foto, tanggapan: '', publik: false, riwayat: 'Laporan masuk (Mode Demo)', telat: false
+    });
+    return id;
+  }
+  if (fn === 'login') {
+    if (args[0] !== demoPass) throw new Error('Password salah. (Password demo: admin8272!)');
+    return 'demo-token';
+  }
+  if (fn === 'logout') return true;
+  if (fn === 'gantiPassword') {
+    if (args[1] !== demoPass) throw new Error('Password lama salah.');
+    if (String(args[2]).length < 10) throw new Error('Password baru minimal 10 karakter.');
+    demoPass = args[2];
+    return true;
+  }
+  if (fn === 'getAdmin') return demoRows;
+  if (fn === 'simpan') {
+    const r = demoRows.find(x => x.id === args[1]);
+    if (!r) throw new Error('Laporan tidak ditemukan.');
+    Object.assign(r, args[2]);
+    return true;
+  }
+  if (fn === 'hapus') {
+    demoRows = demoRows.filter(x => x.id !== args[1]);
+    return true;
+  }
+  if (fn === 'getFoto') return 'https://placehold.co/600x400/e8f2fc/08264a?text=Foto+Bukti+(Demo)';
+  throw new Error('Aksi demo tidak dikenal.');
+}
+
+// Pemanggilan API utama (mendukung Vercel -> GAS fetch & Fallback Demo)
+async function call(fn, ...args) {
+  try {
+    if (!GAS_API_URL) {
+      return await mockCall(fn, args);
+    }
+    const res = await fetch(GAS_API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: fn, args })
+    });
+    if (!res.ok) throw new Error('Gagal terhubung ke server (HTTP ' + res.status + ').');
+    const json = await res.json();
+    if (!json.ok) {
+      throw new Error(json.error || 'Terjadi kesalahan pada server.');
+    }
+    return json.data;
+  } catch (e) {
+    const msg = String(e.message || e);
+    if (msg.includes('SESI_HABIS')) {
+      token = '';
+      tampil('masuk');
+      Swal.fire({ icon: 'warning', title: 'Sesi Berakhir', text: 'Silakan masuk kembali.', confirmButtonColor: '#08264a' });
+    } else {
+      pesan(msg, 'error');
+    }
+    throw e;
+  }
+}
+
+if (!GAS_API_URL) {
+  $('demoBanner').classList.remove('hide');
+}
+
+// Smooth Scroll Buttons
+document.querySelectorAll('[data-ke]').forEach(b => {
+  b.onclick = () => $(b.dataset.ke).scrollIntoView({ behavior: 'smooth' });
+});
+
+function tampil(v) {
+  ['publik', 'masuk', 'admin'].forEach(x => $(x).classList.toggle('hide', x !== v));
+  $('nav').textContent = v === 'publik' ? 'Masuk admin' : v === 'admin' ? 'Keluar' : 'Kembali';
+  if (v !== 'admin') {
+    data = [];
+    $('daftar').innerHTML = '';
+    if ($('dlg').open) $('dlg').close();
+  }
+}
+
+$('nav').onclick = () => {
+  if ($('publik').classList.contains('hide')) {
+    if (token) call('logout', token).catch(() => {});
+    token = '';
+    tampil('publik');
+  } else {
+    tampil('masuk');
+  }
+};
+
+$('anonim').onchange = e => {
+  $('identitas').classList.toggle('hide', e.target.checked);
+  if (e.target.checked) pesan('Mode anonim aktif. Identitas Anda tidak akan disimpan.', 'info');
+};
+
+$('isi').oninput = e => {
+  $('charCount').textContent = e.target.value.length;
+};
+
+function renderStepper(status) {
+  const steps = ['Baru', 'Diproses', 'Selesai'];
+  if (status === 'Ditolak') {
+    return `<div class="stepper"><div class="step done">Baru</div><div class="step rejected">Ditolak</div></div>`;
+  }
+  const idx = steps.indexOf(status);
+  return `<div class="stepper">` + steps.map((s, i) => {
+    const cls = i < idx ? 'done' : i === idx ? 'active' : '';
+    return `<div class="step ${cls}">${s}</div>`;
+  }).join('') + `</div>`;
+}
+
+$('bLacak').onclick = () => {
+  const val = $('tiket').value.trim();
+  if (!val) {
+    return Swal.fire({ icon: 'warning', title: 'ID Tiket Kosong', text: 'Masukkan ID tiket terlebih dahulu (contoh: BPS-1A2B3C4D5E).', confirmButtonColor: '#0a6ebd' });
+  }
+  $('bLacak').disabled = true;
+  call('lacak', val).then(r => {
+    $('hasil').innerHTML = r
+      ? `<div class="item" style="margin-top:12px">
+          ${renderStepper(r.status)}
+          <span class="${badgeCls(r.status)}">${esc(r.status)}</span> <b>${esc(r.kategori)}</b> &bull; <small>${esc(r.tanggal)}</small>\n${esc(r.isi)}\n\n<b>Tanggapan:</b> ${esc(r.tanggapan || 'Belum ada tanggapan.')}
+        </div>`
+      : '<p style="margin-top:12px;color:var(--red)">ID tiket tidak ditemukan. Periksa kembali penulisannya.</p>';
+    pesan(r ? 'Status laporan ditemukan.' : 'ID tiket tidak ditemukan.', r ? 'success' : 'warning');
+  }).catch(() => {}).finally(() => { $('bLacak').disabled = false; });
+};
+
+$('form').onsubmit = async e => {
+  e.preventDefault();
+  const anonim = $('anonim').checked;
+  if (!anonim) {
+    if (!$('nama').value.trim()) return pesan('Nama lengkap wajib diisi.', 'warning');
+    if (!/^[0-9+\-\s]{8,16}$/.test($('hp').value.trim())) return pesan('Nomor HP/WhatsApp tidak valid (8–16 digit).', 'warning');
+  }
+  const f = $('foto').files[0];
+  if (f && f.size > 3 * 1048576) {
+    return Swal.fire({ icon: 'error', title: 'Ukuran Foto Terlalu Besar', text: 'Maksimal ukuran foto bukti adalah 3 MB.', confirmButtonColor: '#08264a' });
+  }
+
+  $('bKirim').disabled = true;
+  const labelAsli = $('bKirim').textContent;
+  $('bKirim').textContent = 'Mengirim...';
+  try {
+    const d = { anonim };
+    ['nama', 'hp', 'email', 'kategori', 'isi'].forEach(k => d[k] = $(k).value.trim());
+    if (f) {
+      d.mime = f.type;
+      d.foto = await new Promise((ok, no) => {
+        const r = new FileReader();
+        r.onload = () => ok(r.result.split(',')[1]);
+        r.onerror = no;
+        r.readAsDataURL(f);
+      });
+    }
+    const id = await call('kirimPengaduan', d);
+    e.target.reset();
+    $('charCount').textContent = '0';
+    $('identitas').classList.remove('hide');
+    $('tiket').value = id;
+    $('hasil').innerHTML = `<div class="ticket-ok"><span>Laporan diterima! ID Tiket Anda: <b>${esc(id)}</b></span><button type="button" class="sm alt" onclick="salinTeks('${esc(id)}')">Salin ID</button></div>`;
+    Swal.fire({
+      icon: 'success',
+      title: 'Pengaduan Terkirim!',
+      html: `Laporan Anda berhasil diterima.<br>Simpan ID tiket berikut untuk memantau status:<br><b style="font-size:1.25rem;color:#08264a;display:inline-block;margin-top:8px">${esc(id)}</b>`,
+      confirmButtonText: 'OK, Saya Simpan',
+      confirmButtonColor: '#2f8a2a'
+    });
+    $('tiket').scrollIntoView({ block: 'center', behavior: 'smooth' });
+  } catch (x) {}
+  $('bKirim').disabled = false;
+  $('bKirim').textContent = labelAsli;
+};
+
+// Muat kategori & daftar publik
+call('getKategori').then(k => k.forEach(x => $('kategori').add(new Option(x)))).catch(() => {});
+
+function publik() {
+  call('getPublik')
+    .then(l => $('daftarPublik').innerHTML = l.map(r =>
+      `<div class="item"><span class="${badgeCls(r.status)}">${esc(r.status)}</span> <small>${esc(r.tanggal)}</small><br><b>${esc(r.kategori)}</b><br>${esc(r.tanggapan)}</div>`
+    ).join('') || '<p>Belum ada tindak lanjut yang dipublikasikan.</p>')
+    .catch(() => $('daftarPublik').innerHTML = '<p>Tidak dapat memuat data tindak lanjut saat ini.</p>');
+}
+publik();
+
+// ---------- Panel Admin ----------
+$('fLogin').onsubmit = e => {
+  e.preventDefault();
+  call('login', $('pass').value).then(t => {
+    token = t;
+    $('pass').value = '';
+    tampil('admin');
+    muat();
+  }).catch(() => {});
+};
+
+function muat() {
+  call('getAdmin', token).then(d => {
+    data = d;
+    statistik();
+    daftar();
+  }).catch(() => {});
+}
+
+function grafik(el, key) {
+  const c = {};
+  data.forEach(r => c[r[key]] = (c[r[key]] || 0) + 1);
+  const m = Math.max(1, ...Object.values(c));
+  $(el).innerHTML = Object.keys(c).sort().slice(-12).map(k =>
+    `<div class="bar-wrap"><div class="bar-label"><span>${esc(k)}</span><span>${c[k]}</span></div><div class="bar-track"><div class="bar" style="width:${c[k] / m * 100}%"></div></div></div>`
+  ).join('') || '<p>Belum ada data.</p>';
+}
+
+function statistik() {
+  const n = f => data.filter(f).length;
+  $('stat').innerHTML = [
+    ['Total Laporan', data.length],
+    ['Baru', n(r => r.status === 'Baru')],
+    ['Diproses', n(r => r.status === 'Diproses')],
+    ['Selesai', n(r => r.status === 'Selesai')],
+    ['Terlambat > 3 hari', n(r => r.telat)]
+  ].map(x => `<div><b>${x[1]}</b>${x[0]}</div>`).join('');
+  grafik('gKat', 'kategori');
+  grafik('gBln', 'bulan');
+}
+
+function saring() {
+  const q = $('cari').value.toLowerCase(), s = $('fStatus').value;
+  return data.filter(r => (!s || r.status === s) && [r.id, r.nama, r.kategori, r.isi].join(' ').toLowerCase().includes(q));
+}
+
+function daftar() {
+  const l = saring();
+  $('daftar').innerHTML = l.slice(0, batas).map(r =>
+    `<div class="item"><span class="${badgeCls(r.status)}">${esc(r.status)}</span>${r.prioritas === 'Tinggi' ? '<span class="tag hot">Prioritas tinggi</span>' : ''}${r.telat ? '<span class="tag hot">Terlambat</span>' : ''}<b>${esc(r.kategori)}</b>\n<small>${esc(r.tanggal)}, ${esc(r.nama)} (${esc(r.id)})</small>\n${esc(r.isi.slice(0, 160))}\n<button class="alt sm" style="margin-top:8px" data-id="${esc(r.id)}">Buka &amp; Tindak Lanjuti</button></div>`
+  ).join('') || '<p>Tidak ada laporan yang cocok.</p>';
+  $('bMore').classList.toggle('hide', l.length <= batas);
+}
+
+$('cari').oninput = $('fStatus').onchange = () => { batas = 20; daftar(); };
+$('bMore').onclick = () => { batas += 20; daftar(); };
+$('bRefresh').onclick = muat;
+
+const opsi = (a, v) => a.map(x => `<option${x === v ? ' selected' : ''}>${x}</option>`).join('');
+
+$('daftar').onclick = e => {
+  const r = data.find(x => x.id === e.target.dataset.id);
+  if (!r) return;
+  $('dlg').innerHTML = `<h2>${esc(r.id)}</h2>
+    <div class="item"><b>${esc(r.nama)}</b> ${esc(r.hp)} ${esc(r.email)}\n\n${esc(r.isi)}</div>
+    ${r.foto ? '<button class="alt sm" id="bFoto" style="margin-bottom:10px">Lihat foto bukti</button><div id="vFoto"></div>' : ''}
+    <p>
+      <label class="field-label" for="eStatus">Status</label>
+      <select id="eStatus">${opsi(['Baru', 'Diproses', 'Selesai', 'Ditolak'], r.status)}</select>
+      <label class="field-label" for="ePri">Prioritas</label>
+      <select id="ePri">${opsi(['Normal', 'Tinggi'], r.prioritas)}</select>
+      <label class="field-label" for="eTg">Tanggapan</label>
+      <textarea id="eTg" rows="4" maxlength="3000">${esc(r.tanggapan)}</textarea>
+      <label class="anon-box"><input type="checkbox" id="ePub" ${r.publik ? 'checked' : ''}><span>Tampilkan status dan tanggapan di halaman publik</span></label>
+    </p>
+    <div class="item"><small>${esc(r.riwayat)}</small></div>
+    <button id="bSimpan">Simpan</button> <button class="del" id="bHapus">Hapus</button> <button class="alt" id="bTutup">Tutup</button>`;
+  $('dlg').showModal();
+  $('bTutup').onclick = () => $('dlg').close();
+  const gagal = () => { $('dlg').close(); };
+  if (r.foto) $('bFoto').onclick = () => call('getFoto', token, r.id).then(u => $('vFoto').innerHTML = `<img src="${esc(u)}" alt="Bukti">`).catch(gagal);
+  const selesai = t => { $('dlg').close(); pesan(t, 'success'); muat(); publik(); };
+  $('bSimpan').onclick = () => {
+    $('bSimpan').disabled = true;
+    call('simpan', token, r.id, { status: $('eStatus').value, prioritas: $('ePri').value, tanggapan: $('eTg').value, publik: $('ePub').checked })
+      .then(() => selesai('Perubahan disimpan.'))
+      .catch(gagal);
+  };
+  $('bHapus').onclick = () => {
+    Swal.fire({
+      title: 'Hapus laporan ini?',
+      text: 'Data laporan akan dihapus secara permanen dan tidak dapat dikembalikan.',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#b42318',
+      cancelButtonColor: '#52657d',
+      confirmButtonText: 'Ya, hapus',
+      cancelButtonText: 'Batal'
+    }).then(res => {
+      if (res.isConfirmed) call('hapus', token, r.id).then(() => selesai('Laporan dihapus.')).catch(gagal);
+    });
+  };
+};
+
+$('bCsv').onclick = () => {
+  const k = ['id', 'tanggal', 'nama', 'hp', 'email', 'kategori', 'isi', 'status', 'prioritas', 'tanggapan'];
+  const sel = v => { v = String(v ?? ''); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff' + [k.join(';'), ...saring().map(r => k.map(x => sel(r[x])).join(';'))].join('\n')], { type: 'text/csv;charset=utf-8' }));
+  a.download = 'pengaduan-bps-tidore.csv';
+  a.click();
+  pesan('File CSV berhasil diekspor.', 'success');
+};
+
+$('bPass').onclick = () => {
+  $('dlg').innerHTML = '<h2>Ganti password</h2><label class="field-label" for="p1">Password lama</label><input id="p1" type="password" placeholder="Password lama"><label class="field-label" for="p2">Password baru (min. 10 karakter)</label><input id="p2" type="password" placeholder="Password baru (min. 10 karakter)"><button id="bGanti">Simpan password</button> <button class="alt" id="bTutup">Tutup</button>';
+  $('dlg').showModal();
+  $('bTutup').onclick = () => $('dlg').close();
+  $('bGanti').onclick = () => call('gantiPassword', token, $('p1').value, $('p2').value).then(() => {
+    token = '';
+    tampil('masuk');
+    Swal.fire({ icon: 'success', title: 'Password Diperbarui', text: 'Silakan masuk kembali dengan password baru Anda.', confirmButtonColor: '#08264a' });
+  }).catch(() => $('dlg').close());
+};
+</script>
+</body>
+</html>
